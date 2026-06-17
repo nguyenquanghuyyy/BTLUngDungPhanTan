@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Distributed Chat</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="chat-container">
+
+    <div class="sidebar">
+        <h3>Distributed Chat</h3>
+
+        <p id="currentUser"></p>
+
+        <h4>Phong chat</h4>
+        <div class="create-room-box">
+            <input type="text" id="newRoomInput" placeholder="Ten phong moi">
+            <button onclick="createRoom()">Tao phong</button>
+        </div>
+        <div id="roomList"></div>
+        <h4>Dang online</h4>
+        <div id="onlineUsers"></div>
+        <button class="logout-btn" onclick="logout()">Dang xuat</button>
+    </div>
+
+    <div class="chat-main">
+        <div class="chat-header">
+            <h3 id="roomTitle">Chua chon phong</h3>
+        </div>
+
+        <div id="messages" class="messages"></div>
+
+        <div class="chat-input">
+            <input type="text" id="messageInput" placeholder="Nhap tin nhan...">
+            <button onclick="sendMessage()">Gui</button>
+        </div>
+    </div>
+
+</div>
+<script>
+    window.CHAT_SERVER_URL = "http://localhost:3001";
+</script>
+<script src="http://localhost:3001/socket.io/socket.io.js"></script>
+<script src="js/chat.js"></script>
+
+</body>
+</html>
